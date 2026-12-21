@@ -43,6 +43,8 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{border-bottom:1
 .ch-head h3{margin:0;font-size:18px;line-height:1.4;flex:1}
 .tag{font-size:12.5px;font-weight:900;border-radius:999px;padding:3px 10px;white-space:nowrap;background:var(--chip);color:var(--acc)}
 .chev{color:var(--mut);transition:transform .2s}.ch.open .chev{transform:rotate(180deg)}
+.pdfrow{padding:0 18px 16px}
+.pdfbtn{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .ch-body{display:none;padding:0 18px 18px;border-top:1px dashed var(--line)}
 .ch.open .ch-body{display:block}
 .ch-body h4{margin:16px 0 6px;font-size:15px}
@@ -55,7 +57,7 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{border-bottom:1
 .quiz button{margin-top:8px}
 .empty{text-align:center;color:var(--mut);padding:50px 0}
 footer{color:var(--mut);font-size:13px;margin-top:34px;line-height:1.8}
-@media print{.toolbar,.hero .stats,.btn{display:none}.ch-body{display:block!important}.ch{break-inside:avoid;box-shadow:none}body{background:#fff}}
+@media print{.toolbar,.hero .stats,.btn,.pdfrow{display:none}.ch-body{display:block!important}.ch{break-inside:avoid;box-shadow:none}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -497,6 +499,7 @@ var CHAPTERS=[
 "例題思路：數學模擬考錯 5 題，先分類：2 題計算、2 題觀念、1 題時間——下週練習重點就是計算檢查與該觀念章節。",
 "考場上遇到完全沒頭緒的題目，正確處理方式？","標記跳過先做其他題，最後有時間再回來；單題卡超過 3 分鐘就是警訊。"]
 ];
+var PDF_LINKS={16:"https://drive.google.com/uc?id=14vYt6rpSicV9rorJ_GBdpU-S0-Py9RZL&export=download",27:"https://drive.google.com/uc?id=1AJUMKnX85oHQswkCneaT13dU_vg8EwBb&export=download"};
 var SUBJECTS=["全部","國文","英文","數學A","數學B","物理","化學","生物","地科","歷史","地理","公民","跨科"];
 var cur="全部",query="";
 var tabsEl=document.getElementById("tabs"),listEl=document.getElementById("list"),countEl=document.getElementById("count"),emptyEl=document.getElementById("empty");
@@ -517,7 +520,9 @@ function render(){
   shown++;
   var d=document.createElement("article");d.className="ch";d.id="ch"+i;
   var pts=c[3].map(function(p){return "<li>"+esc(p)+"</li>"}).join("");
+  var pdf=PDF_LINKS[i+1];
   d.innerHTML='<button class="ch-head" aria-expanded="false"><span class="no">'+String(i+1).padStart(2,"0")+'</span><h3>'+esc(c[1])+'</h3><span class="tag">'+esc(c[0])+"・"+esc(c[2])+'</span><span class="chev">▾</span></button>'
+   +(pdf?'<div class="pdfrow"><a class="btn primary pdfbtn" href="'+pdf.replace(/&/g,"&amp;")+'" target="_blank" rel="noopener noreferrer">下載 PDF 講義</a></div>':"")
    +'<div class="ch-body"><h4>核心觀念</h4><ul>'+pts+'</ul>'
    +'<h4>公式／判準</h4><div class="formula">'+esc(c[4])+'</div>'
    +'<h4>易錯陷阱</h4><div class="trap">'+esc(c[5])+'</div>'
