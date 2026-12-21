@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1f5;--card:#fff;--ink:#16202e;--mut:#5b6a7d;--line:#d8e0ea;--acc:#0f5fd7;--chip:#e8effc;--warn:#fff3e0;--warnink:#7a4a00;--good:#e7f6ee;--shadow:0 6px 24px rgba(20,40,80,.08)}
-@media(prefers-color-scheme:dark){:root{--bg:#0d131c;--card:#161f2d;--ink:#e8eef7;--mut:#9db0c6;--line:#2a3a52;--acc:#5ea2ff;--chip:#1d2f4d;--warn:#3a2c12;--warnink:#ffd28a;--good:#14301f;--shadow:none}}
+:root{--bg:#eef1f5;--card:#fff;--ink:#16202e;--mut:#5b6a7d;--line:#d8e0ea;--acc:#0f5fd7;--chip:#e8effc;--warn:#fff3e0;--warnink:#7a4a00;--good:#e7f6ee;--done:#067a43;--donebg:#e9f8f0;--doingbg:#eef1f5;--doingink:#68788c;--shadow:0 6px 24px rgba(20,40,80,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d131c;--card:#161f2d;--ink:#e8eef7;--mut:#9db0c6;--line:#2a3a52;--acc:#5ea2ff;--chip:#1d2f4d;--warn:#3a2c12;--warnink:#ffd28a;--good:#14301f;--done:#4ade9e;--donebg:#10281c;--doingbg:#1c2839;--doingink:#93a7bf;--shadow:none}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,input{font:inherit}button{min-height:40px;cursor:pointer}
@@ -37,7 +37,7 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{border-bottom:1
 .tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700}
 .tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .count{color:var(--mut);font-size:14px;margin:8px 2px 0}
-.ch{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:12px;overflow:hidden;box-shadow:var(--shadow)}
+.ch{scroll-margin-top:205px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:12px;overflow:hidden;box-shadow:var(--shadow)}
 .ch-head{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;color:var(--ink);padding:16px 18px}
 .ch-head .no{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--mut);font-size:13px;white-space:nowrap}
 .ch-head h3{margin:0;font-size:18px;line-height:1.4;flex:1}
@@ -57,7 +57,54 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{border-bottom:1
 .quiz button{margin-top:8px}
 .empty{text-align:center;color:var(--mut);padding:50px 0}
 footer{color:var(--mut);font-size:13px;margin-top:34px;line-height:1.8}
-@media print{.toolbar,.hero .stats,.btn,.pdfrow{display:none}.ch-body{display:block!important}.ch{break-inside:avoid;box-shadow:none}body{background:#fff}}
+
+/* 進度總覽 */
+.progress{margin-top:20px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:16px 18px}
+.progress-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.progress-top .pt{font-size:17px;font-weight:900}
+.progress-top .big{font-size:30px;font-weight:900;line-height:1}
+.progress-top .sub{font-size:14px;opacity:.92}
+.bar{margin-top:12px;height:18px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden;position:relative}
+.bar i{display:block;height:100%;width:3.7%;min-width:26px;border-radius:999px;background:linear-gradient(90deg,#2ee59d,#8ff5c8)}
+.bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/54 - 1px),rgba(11,42,91,.35) calc(100%/54 - 1px) calc(100%/54))}
+.progress-note{margin-top:10px;font-size:14px;opacity:.95}
+.progress-note b{display:inline-block;background:#0a8a4d;border-radius:999px;padding:2px 10px;margin:2px 0}
+/* 已上線章節 */
+.done-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.done-grid{grid-template-columns:1fr}}
+.done-card{border:2px solid var(--done);background:var(--donebg);border-radius:16px;padding:18px}
+.done-card .dc-no{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--done);font-size:13px}
+.done-card h3{margin:4px 0 6px;font-size:20px;line-height:1.4}
+.done-card p{margin:0 0 12px;color:var(--mut);font-size:14.5px}
+.done-card .row{display:flex;flex-wrap:wrap;gap:8px}
+.bigdl{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;border-radius:14px;background:#067a43;color:#fff!important;font-weight:900;font-size:17px;text-decoration:none;border:0}
+.bigdl:hover{background:#056b3a}
+@media(prefers-color-scheme:dark){.bigdl{background:#0a8a4d}}
+/* 徽章與完成章節高亮 */
+.badge{font-size:13px;font-weight:900;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.badge.done{background:#067a43;color:#fff}
+.badge.doing{background:var(--doingbg);color:var(--doingink);border:1px dashed var(--line)}
+.ch.done{border:2px solid var(--done);background:var(--donebg)}
+.ch.done .ch-head .no{color:var(--done)}
+.ch-head{flex-wrap:wrap}
+.ch-head h3{flex:1 1 190px}
+.pdfrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.pdfmeta{color:var(--mut);font-size:14px;font-weight:700}
+/* 章節頁規格卡 */
+.spec{background:var(--card);border:2px solid var(--done);border-radius:16px;padding:18px;margin-top:16px}
+.spec h4{margin:0 0 12px!important;font-size:18px!important}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:900}
+.flow span{background:var(--donebg);border:1.5px solid var(--done);color:var(--ink);border-radius:12px;padding:8px 14px}
+.flow i{color:var(--done);font-style:normal;font-size:18px}
+.spec-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.spec-meta div{background:var(--chip);border-radius:12px;padding:10px 16px;font-size:14px}
+.spec-meta b{display:block;font-size:22px;line-height:1.2}
+.spec ol{margin:6px 0 0;padding-left:22px}
+.spec li{margin:3px 0}
+.spec .bigdl{margin-top:16px;width:100%}
+.oldhead{margin-top:22px!important;padding-top:16px;border-top:2px dashed var(--line);color:var(--mut);font-size:16px!important}
+.doing-note{margin-top:16px;background:var(--doingbg);border:1px dashed var(--line);color:var(--doingink);border-radius:12px;padding:12px 16px;font-weight:700}
+@media print{.toolbar,.hero .stats,.hero .progress,.btn,.pdfrow,.bigdl{display:none}.ch-body{display:block!important}.ch{break-inside:avoid;box-shadow:none}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -71,7 +118,31 @@ footer{color:var(--mut);font-size:13px;margin-top:34px;line-height:1.8}
 <div class="stat"><b id="stQ">–</b><span>自測題（點開看答案）</span></div>
 <div class="stat"><b>必修</b><span>不含分科選修，學測範圍為準</span></div>
 </div>
+<div class="progress" role="img" aria-label="完整版 PDF 進度：已完成 2 章，共 54 章">
+<div class="progress-top"><span class="pt">完整版 PDF 進度</span><span class="big">2 / 54 章</span><span class="sub">已完成 3.7%・其餘 52 章製作中</span></div>
+<div class="bar"><i></i></div>
+<p class="progress-note">已上線：<b>第 16 章 數學A・數與式（27 頁）</b> <b>第 27 章 物理・力與四大基本力（37 頁）</b>　做好一章上一章，下方標「PDF 已上線」的就是完整版。</p>
+</div>
 </header>
+
+<section class="panel" aria-label="已上線章節">
+<h2>已上線章節（完整版 PDF）</h2>
+<div class="done-grid">
+<div class="done-card">
+<span class="dc-no">第 16 章・數學A</span>
+<h3>數與式：實數、絕對值、乘法公式</h3>
+<p>27 頁・觀念解析 → 題目 50 題（數資班平均 45 分難度）→ 解析</p>
+<div class="row"><a class="bigdl" href="https://drive.google.com/uc?id=14vYt6rpSicV9rorJ_GBdpU-S0-Py9RZL&amp;export=download" target="_blank" rel="noopener noreferrer">↓ 下載 PDF（27 頁）</a><button class="btn" data-jump="15">看小單元目錄</button></div>
+</div>
+<div class="done-card">
+<span class="dc-no">第 27 章・物理</span>
+<h3>物質組成與交互作用：力、四大基本力</h3>
+<p>37 頁・觀念解析 → 題目 50 題（數資班平均 45 分難度）→ 解析</p>
+<div class="row"><a class="bigdl" href="https://drive.google.com/uc?id=1AJUMKnX85oHQswkCneaT13dU_vg8EwBb&amp;export=download" target="_blank" rel="noopener noreferrer">↓ 下載 PDF（37 頁）</a><button class="btn" data-jump="26">看小單元目錄</button></div>
+</div>
+</div>
+<p class="small" style="margin:12px 0 0">其餘 52 章完整版製作中，章節列表標「製作中」；做好一章就換上 PDF 已上線徽章與下載按鈕。</p>
+</section>
 
 <section class="panel">
 <h2>考試地圖（先搞懂考什麼）</h2>
@@ -500,6 +571,10 @@ var CHAPTERS=[
 "考場上遇到完全沒頭緒的題目，正確處理方式？","標記跳過先做其他題，最後有時間再回來；單題卡超過 3 分鐘就是警訊。"]
 ];
 var PDF_LINKS={16:"https://drive.google.com/uc?id=14vYt6rpSicV9rorJ_GBdpU-S0-Py9RZL&export=download",27:"https://drive.google.com/uc?id=1AJUMKnX85oHQswkCneaT13dU_vg8EwBb&export=download"};
+var DONE={
+16:{pages:27,units:["章首學習地圖","16-1 實數、根式與算幾不等式","16-2 絕對值","16-3 乘法公式與對稱式","章末重點整理速記表"]},
+27:{pages:37,units:["章首學習地圖","27-1 物質的組成與基本粒子","27-2 力的本質、分類與常見力學分析","27-3 四大基本交互作用與微觀機制","章末重點整理速記表"]}
+};
 var SUBJECTS=["全部","國文","英文","數學A","數學B","物理","化學","生物","地科","歷史","地理","公民","跨科"];
 var cur="全部",query="";
 var tabsEl=document.getElementById("tabs"),listEl=document.getElementById("list"),countEl=document.getElementById("count"),emptyEl=document.getElementById("empty");
@@ -514,16 +589,29 @@ function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function render(){
  listEl.innerHTML="";var shown=0;
  CHAPTERS.forEach(function(c,i){
-  var hay=(c[0]+c[1]+c[2]+c[3].join("")+c[4]+c[5]).toLowerCase();
+  var hay=(c[0]+c[1]+c[2]+c[3].join("")+c[4]+c[5]+(DONE[i+1]?" pdf 已上線 下載":" 製作中")).toLowerCase();
   if(cur!=="全部"&&c[0]!==cur)return;
   if(query&&hay.indexOf(query.toLowerCase())<0)return;
   shown++;
-  var d=document.createElement("article");d.className="ch";d.id="ch"+i;
+  var d=document.createElement("article");d.id="ch"+i;
   var pts=c[3].map(function(p){return "<li>"+esc(p)+"</li>"}).join("");
-  var pdf=PDF_LINKS[i+1];
-  d.innerHTML='<button class="ch-head" aria-expanded="false"><span class="no">'+String(i+1).padStart(2,"0")+'</span><h3>'+esc(c[1])+'</h3><span class="tag">'+esc(c[0])+"・"+esc(c[2])+'</span><span class="chev">▾</span></button>'
-   +(pdf?'<div class="pdfrow"><a class="btn primary pdfbtn" href="'+pdf.replace(/&/g,"&amp;")+'" target="_blank" rel="noopener noreferrer">下載 PDF 講義</a></div>':"")
-   +'<div class="ch-body"><h4>核心觀念</h4><ul>'+pts+'</ul>'
+  var pdf=PDF_LINKS[i+1],done=DONE[i+1];
+  d.className="ch"+(done?" done":"");
+  var badge=done?'<span class="badge done">✓ PDF 已上線</span>':'<span class="badge doing">製作中</span>';
+  var spec="";
+  if(done){
+   spec='<div class="spec"><h4>完整版 PDF 講義（新版規格）</h4>'
+    +'<div class="flow"><span>觀念解析</span><i>→</i><span>題目 50 題</span><i>→</i><span>解析</span></div>'
+    +'<div class="spec-meta"><div><b>'+done.pages+' 頁</b>完整版頁數</div><div><b>50 題</b>數資班平均 45 分難度</div><div><b>'+done.units.length+' 個</b>小單元（含學習地圖與速記表）</div></div>'
+    +'<h4 style="margin-top:16px!important">小單元目錄</h4><ol>'+done.units.map(function(u){return "<li>"+esc(u)+"</li>"}).join("")+'</ol>'
+    +'<a class="bigdl" href="'+pdf.replace(/&/g,"&amp;")+'" target="_blank" rel="noopener noreferrer">↓ 下載完整版 PDF 講義（'+done.pages+' 頁）</a></div>'
+    +'<h4 class="oldhead">舊版簡要筆記（完整版請下載 PDF）</h4>';
+  }else{
+   spec='<div class="doing-note">完整版 PDF 製作中 — 完成後這裡會換上「PDF 已上線」徽章與下載按鈕；以下先看簡要筆記。</div>';
+  }
+  d.innerHTML='<button class="ch-head" aria-expanded="false"><span class="no">第 '+String(i+1).padStart(2,"0")+' 章</span><h3>'+esc(c[1])+'</h3>'+badge+'<span class="tag">'+esc(c[0])+"・"+esc(c[2])+'</span><span class="chev">▾</span></button>'
+   +(pdf?'<div class="pdfrow"><a class="bigdl" href="'+pdf.replace(/&/g,"&amp;")+'" target="_blank" rel="noopener noreferrer">↓ 下載完整版 PDF（'+done.pages+' 頁）</a><span class="pdfmeta">觀念解析 → 題目 50 題 → 解析</span></div>':"")
+   +'<div class="ch-body">'+spec+'<h4>核心觀念</h4><ul>'+pts+'</ul>'
    +'<h4>公式／判準</h4><div class="formula">'+esc(c[4])+'</div>'
    +'<h4>易錯陷阱</h4><div class="trap">'+esc(c[5])+'</div>'
    +'<h4>例題思路</h4><p>'+esc(c[6])+'</p>'
@@ -534,7 +622,7 @@ function render(){
   qb.onclick=function(){var q=d.querySelector(".quiz");var show=q.classList.toggle("show");qb.textContent=show?"收起答案":"看答案";};
   listEl.appendChild(d);
  });
- countEl.textContent="顯示 "+shown+" / "+CHAPTERS.length+" 章"+(cur!=="全部"?"（"+cur+"）":"")+(query?"，關鍵字「"+query+"」":"");
+ countEl.textContent="完整版 PDF 已上線 2 / "+CHAPTERS.length+" 章（第 16、27 章），其餘製作中・顯示 "+shown+" 章"+(cur!=="全部"?"（"+cur+"）":"")+(query?"，關鍵字「"+query+"」":"");
  emptyEl.hidden=shown>0;
 }
 document.getElementById("q").addEventListener("input",function(e){query=e.target.value.trim();render();});
@@ -552,6 +640,14 @@ document.getElementById("randomBtn").onclick=function(){
  var el=document.getElementById("ch"+i);
  if(el){el.classList.add("open");el.scrollIntoView({behavior:"smooth",block:"start"});}
 };
+function jumpTo(i){
+ cur="全部";query="";document.getElementById("q").value="";
+ document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t.textContent==="全部")});
+ render();
+ var el=document.getElementById("ch"+i);
+ if(el){el.classList.add("open");el.querySelector(".ch-head").setAttribute("aria-expanded","true");el.scrollIntoView({behavior:"smooth",block:"start"});}
+}
+document.querySelectorAll("[data-jump]").forEach(function(b){b.onclick=function(){jumpTo(+b.getAttribute("data-jump"));};});
 render();
 </script>
 </body>
