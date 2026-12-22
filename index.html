@@ -636,7 +636,7 @@ function render(){
   qb.onclick=function(){var q=d.querySelector(".quiz");var show=q.classList.toggle("show");qb.textContent=show?"收起答案":"看答案";};
   listEl.appendChild(d);
  });
- countEl.textContent="完整版 PDF 已上線 3 / "+CHAPTERS.length+" 章（第 16、17、27 章），其餘製作中・顯示 "+shown+" 章"+(cur!=="全部"?"（"+cur+"）":"")+(query?"，關鍵字「"+query+"」":"");
+ countEl.textContent="完整版 PDF 已上線 4 / "+CHAPTERS.length+" 章（第 1、16、17、27 章），其餘製作中・顯示 "+shown+" 章"+(cur!=="全部"?"（"+cur+"）":"")+(query?"，關鍵字「"+query+"」":"");
  emptyEl.hidden=shown>0;
 }
 document.getElementById("q").addEventListener("input",function(e){query=e.target.value.trim();render();});
